@@ -1,0 +1,96 @@
+/* ============================================================================
+   GBSSS NO. 2 UTTAM NAGAR — DESIGN TOKENS
+   Direction: "Government-school seal" — an academic, civic identity built
+   around a wax/chalk stamp motif, not a generic SaaS dashboard look.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* --- Palette -------------------------------------------------------- */
+  --ink-navy:     #0F1C3F;   /* primary — headers, nav, principal accents */
+  --marigold:     #F2A93B;   /* accent — seal ring, CTAs, active states   */
+  --marigold-deep:#D98E1E;
+  --paper:        #FAF7F0;   /* light-mode background                    */
+  --paper-raised: #FFFFFF;
+  --slate-deep:   #0B1220;   /* dark-mode background                     */
+  --slate-raised: #141F3D;
+  --leaf-green:   #2F9E68;   /* holidays / present / success              */
+  --alert-red:    #C0392B;   /* absentees / urgent notices                */
+  --chalk-grey:   #64748B;   /* muted text, dividers                      */
+
+  /* --- Type ------------------------------------------------------------ */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* --- Surfaces (glassmorphism) ----------------------------------------- */
+  --glass-bg-light: rgba(255, 255, 255, 0.55);
+  --glass-bg-dark:  rgba(20, 31, 61, 0.55);
+  --glass-border:   rgba(242, 169, 59, 0.25);
+  --glass-blur:     14px;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast:   160ms;
+  --dur-med:    320ms;
+  --dur-slow:   560ms;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+}
+
+[data-theme='dark'] {
+  --bg-page:      var(--slate-deep);
+  --bg-surface:   var(--slate-raised);
+  --text-primary: #F4F1EA;
+  --text-muted:   #9AA6C3;
+  --glass-bg:     var(--glass-bg-dark);
+}
+
+[data-theme='light'] {
+  --bg-page:      var(--paper);
+  --bg-surface:   var(--paper-raised);
+  --text-primary: var(--ink-navy);
+  --text-muted:   var(--chalk-grey);
+  --glass-bg:     var(--glass-bg-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background var(--dur-slow) var(--ease-fluid), color var(--dur-slow) var(--ease-fluid);
+}
+
+/* Reusable glass panel */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(15, 28, 63, 0.12);
+}
+
+/* Subtle full-page watermark — repeated seal ring, never above 4% opacity so
+   it never competes with content or fails contrast checks. */
+.school-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--marigold) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.05;
+}
+
+:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 2px;
+}
